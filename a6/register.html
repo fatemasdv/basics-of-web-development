@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Assignment: A6 - Registration Form with LocalStorage
+    Author: Centria UAS Student
+    Modified by: Fatema Akter
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Website | Register - A6</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-title">Fatema's Web</span>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html" aria-current="page">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <h1>Create an Account</h1>
+      <p class="subtitle">Join our creative photography and web development community. Complete the form below to save your registration details to the table.</p>
+    </section>
+
+    <!-- Registration Form connected to script.js -->
+    <form id="entry-form" class="card form-card">
+
+      <!-- 1. Name: input type="text", Required -->
+      <div class="form-group">
+        <label for="name">Full Name *</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          autocomplete="name"
+          required
+          placeholder="Enter your full name"
+        >
+      </div>
+
+      <!-- 2. Email address: input type="email", Required -->
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          autocomplete="email"
+          required
+          placeholder="name@example.com"
+        >
+      </div>
+
+      <!-- 3. Username: input type="text", Required, min 3 chars -->
+      <div class="form-group">
+        <label for="username">Username * (min. 3 characters)</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          autocomplete="username"
+          required
+          minlength="3"
+          placeholder="Choose a username"
+        >
+      </div>
+
+      <!-- 4. Password: input type="password", Required, min 8 chars, NO name attribute -->
+      <div class="form-group">
+        <label for="password">Password * (min. 8 characters)</label>
+        <input
+          type="password"
+          id="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+          placeholder="At least 8 characters"
+        >
+      </div>
+
+      <!-- 5. User type: select, Required, at least three options -->
+      <div class="form-group">
+        <label for="user_type">User Type *</label>
+        <select id="user_type" name="user_type" required>
+          <option value="">Choose your user profile</option>
+          <option value="enthusiast">Photography Enthusiast</option>
+          <option value="student">Web Development Student</option>
+          <option value="creator">Content Creator</option>
+        </select>
+      </div>
+
+      <!-- 6. Accept Terms of Use: input type="checkbox", Required, not pre-selected -->
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="terms" name="terms" required>
+        <label for="terms" class="checkbox-label">
+          I accept the website <a href="#terms-modal">Terms of Use</a> and Privacy Policy *
+        </label>
+      </div>
+
+      <!-- Brief Terms Description -->
+      <div class="terms-box" id="terms-modal">
+        <p><strong>Terms of Use:</strong> By registering, you agree to respect copyright laws for all shared photography, engage politely in comments, and maintain account security.</p>
+      </div>
+
+      <!-- Save & Clear Buttons -->
+      <div class="button-row">
+        <button type="submit" class="submit-btn">Save details</button>
+        <button type="button" id="clear-table" class="clear-btn">Clear saved data</button>
+      </div>
+
+    </form>
+
+    <!-- Table displaying submitted registrations -->
+    <section class="table-section">
+      <h2>Registered Users</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption>Submitted registration details</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-field="name">Name</th>
+              <th scope="col" data-field="email">Email address</th>
+              <th scope="col" data-field="username">Username</th>
+              <th scope="col" data-field="password">Password</th>
+              <th scope="col" data-field="user_type">User type</th>
+              <th scope="col" data-field="terms">Terms of Use</th>
+            </tr>
+          </thead>
+          <tbody id="table-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Fatema Akter | Basics of Web Development A6</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector('#clear-table').addEventListener('click', () => {
+        location.reload();
+      });
+    });
+  </script>
+
+</body>
+</html>
