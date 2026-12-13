@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Website | Registered Users - A7</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo"><span class="logo-title">Fatema's Web</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="register.html">Register</a>
+        <a href="registered.html" aria-current="page">Registered</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <h1>Registered Users</h1>
+      <p class="subtitle">View all registration entries saved in your browser's localStorage.</p>
+    </section>
+    <section class="table-section">
+      <h2>Saved Registrations</h2>
+      <div class="table-wrapper">
+        <table>
+          <caption>Submitted registration details</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-field="name">Name</th>
+              <th scope="col" data-field="email">Email address</th>
+              <th scope="col" data-field="username">Username</th>
+              <th scope="col" data-field="password">Password</th>
+              <th scope="col" data-field="user_type">User type</th>
+              <th scope="col" data-field="terms">Terms of Use</th>
+              <th scope="col" data-field="source">Source</th>
+              <th scope="col" data-field="submittedAt">Submitted at (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="table-rows"></tbody>
+        </table>
+      </div>
+      <p id="table-status" role="status"></p>
+      <div class="button-row">
+        <button type="button" id="clear-table" class="clear-btn">Clear saved data</button>
+      </div>
+    </section>
+    <div class="cta-container">
+      <a href="register.html" class="button-link">&larr; Back to Registration Form</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2026 Fatema Akter | Basics of Web Development A7</p>
+  </footer>
+</body>
+</html>
