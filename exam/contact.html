@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    Final Exam: Boat Dealership Website - Inquiry & Contact Page
+    Author: Fatema Akter
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Nordic Wave Boats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        <span class="logo-icon">&#9875;</span>
+        <span class="logo-title">Nordic Wave Boats</span>
+      </div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="boat1.html">Terhi 475 Twin C</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <h1>Contact Nordic Wave Boats</h1>
+      <p class="subtitle">Send us an inquiry about any boat in our inventory, or visit our showroom in Kokkola.</p>
+    </section>
+
+    <div class="contact-layout">
+      <!-- Inquiry Form -->
+      <section class="contact-form-section">
+        <h2>Send an Inquiry</h2>
+        <form id="inquiry-form">
+          <div class="form-group">
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required minlength="2" placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="name@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number (optional)</label>
+            <input type="tel" id="phone" name="phone" placeholder="+358 40 123 4567">
+          </div>
+
+          <div class="form-group">
+            <label for="boat">Boat of Interest</label>
+            <select id="boat" name="boat">
+              <option value="">-- Select a boat --</option>
+              <option value="Terhi 475 Twin C">Terhi 475 Twin C (&euro;9,900)</option>
+              <option value="Buster Magnum CC">Buster Magnum CC (&euro;49,000)</option>
+              <option value="Silver Fox Avant">Silver Fox Avant (&euro;24,500)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Write your question or preferred viewing time..."></textarea>
+          </div>
+
+          <button type="submit" class="button-link full-width">Send Inquiry</button>
+        </form>
+
+        <p id="form-status" role="status"></p>
+      </section>
+
+      <!-- Company Contact Information -->
+      <aside class="contact-info-section">
+        <h2>Dealership Information</h2>
+        <p><strong>Nordic Wave Boats</strong></p>
+        <p>Harbor Road 12<br>67100 Kokkola, Finland</p>
+        <p><strong>Phone:</strong> +358 40 123 4567</p>
+        <p><strong>Email:</strong> info@nordicwaveboats.fi</p>
+        <p><strong>Opening Hours:</strong><br>Monday – Friday: 9:00 – 17:00<br>Saturday: 10:00 – 14:00<br>Sunday: Closed</p>
+        <a href="index.html" class="button-secondary">&larr; Back to Boats for Sale</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p><strong>Nordic Wave Boats</strong> | Harbor Road 12, 67100 Kokkola, Finland</p>
+      <p>Email: info@nordicwaveboats.fi | Phone: +358 40 123 4567 | Open: Mon–Fri 9:00–17:00</p>
+      <p>&copy; 2026 Nordic Wave Boats | Created by Fatema Akter</p>
+    </div>
+  </footer>
+
+  <script>
+    // Pre-select boat from URL query parameter (e.g. ?boat=Terhi%20475%20Twin%20C)
+    const params = new URLSearchParams(window.location.search);
+    const selectedBoat = params.get('boat');
+    if (selectedBoat) {
+      const boatSelect = document.querySelector('#boat');
+      boatSelect.value = selectedBoat;
+    }
+
+    // Show confirmation message on valid submission
+    const form = document.querySelector('#inquiry-form');
+    const status = document.querySelector('#form-status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent = 'Thank you for your inquiry! Our sales team will contact you shortly.';
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>
